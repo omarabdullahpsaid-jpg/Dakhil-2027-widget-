@@ -1,5 +1,5 @@
 
-name: Build Dakhil 2027 APK
+name: Build Dakhil 2027 Widget
 
 on:
   workflow_dispatch:
@@ -12,22 +12,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Android project
-        run: |
-          unzip Dakhil2027Widget-Android-Project.zip
-          cd Dakhil2027Widget
-          ls -la
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Extract project ZIP
+        run: unzip -o Dakhil2027Widget-Android-Project.zip
 
       - name: Build APK
         working-directory: Dakhil2027Widget
@@ -36,6 +39,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Dakhil2027Widget-APK
+          name: Dakhil-2027-Green-Widget-APK
           path: Dakhil2027Widget/app/build/outputs/apk/debug/app-debug.apk
           
